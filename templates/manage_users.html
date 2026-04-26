@@ -1,0 +1,23 @@
+{% extends 'admin_base.html' %}
+
+{% block title %}Users{% endblock %}
+
+{% block content %}
+
+<h2>Manage Users</h2>
+
+{% for user in users %}
+<div class="card">
+
+    <b>{{ user.username }}</b>
+
+    <div style="margin-top:10px;">
+        <a class="btn btn-delete" href="/delete-user/{{ user.id }}/">Delete</a>
+        <a class="btn btn-block" href="/block-user/{{ user.id }}/">Block</a>
+        <a class="btn btn-add" href="/make-stylist/{{ user.id }}/">Stylist</a>
+    </div>
+
+</div>
+{% endfor %}
+
+{% endblock %}

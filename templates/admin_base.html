@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}{% endblock %}</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f172a, #4c1d95);
+            color: white;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 230px;
+            height: 100vh;
+            position: fixed;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(15px);
+            padding: 20px;
+        }
+
+        .sidebar h2 {
+            margin-bottom: 30px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #ccc;
+            text-decoration: none;
+            margin: 15px 0;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        /* TOP BAR */
+        .topbar {
+            margin-left: 250px;
+            padding: 15px 30px;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .topbar a {
+            color: white;
+            text-decoration: none;
+            background: #ff7e5f;
+            padding: 6px 12px;
+            border-radius: 6px;
+        }
+
+        /* MAIN */
+        .main {
+            margin-left: 250px;
+            padding: 40px;
+        }
+
+        /* CARD */
+        .card {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(20px);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        /* BUTTON */
+        .btn {
+            padding: 6px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            color: white;
+            margin-left: 5px;
+        }
+
+        .btn-delete { background: red; }
+        .btn-block { background: orange; }
+        .btn-add { background: green; }
+        .btn-main { background: #ff7e5f; }
+    </style>
+
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h2>👨‍💼 Admin</h2>
+
+    <a href="/admin-dashboard/">Dashboard</a>
+    <a href="/users/">Users</a>
+    <a href="/dresses/">Dresses</a>
+    <a href="/analytics/">Analytics</a>
+    <a href="/logout/">Logout</a>
+</div>
+
+<!-- TOP BAR -->
+<div class="topbar">
+    <div>Admin Panel</div>
+    <a href="/">🏠 Back to Home</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

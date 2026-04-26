@@ -1,0 +1,28 @@
+{% extends 'admin_base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<h1>Admin Dashboard</h1>
+
+<div style="display:flex; gap:20px; flex-wrap:wrap;">
+
+    <div class="card">
+        <h3>👨‍💼 Users</h3>
+        <a class="btn btn-main" href="/users/">Manage</a>
+    </div>
+
+    <div class="card">
+        <h3>👗 Dresses</h3>
+        <a class="btn btn-main" href="/dresses/">Manage</a>
+    </div>
+
+    <div class="card">
+        <h3>📊 Analytics</h3>
+        <a class="btn btn-main" href="/analytics/">View</a>
+    </div>
+
+</div>
+
+{% endblock %}

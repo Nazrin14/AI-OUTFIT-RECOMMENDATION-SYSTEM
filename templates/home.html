@@ -1,0 +1,244 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>AI Outfit Recommendation</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Poppins', sans-serif;
+color:white;
+overflow-x:hidden;
+background: linear-gradient(135deg,#0f172a,#1e293b,#4c1d95);
+}
+
+/* PARTICLES */
+#particles{
+position:fixed;
+width:100%;
+height:100%;
+z-index:-1;
+}
+
+/* NAVBAR */
+.navbar{
+padding:20px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-size:22px;
+font-weight:700;
+letter-spacing:1px;
+}
+
+.nav-links a{
+color:white;
+margin-left:25px;
+text-decoration:none;
+font-weight:500;
+transition:0.3s;
+}
+
+.nav-links a:hover{
+color:#ff3d77;
+}
+
+/* HERO */
+.hero{
+height:90vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+animation: fadeIn 1.2s ease-in;
+padding:20px;
+}
+
+.hero h1{
+font-size:52px;
+font-weight:700;
+background: linear-gradient(45deg,#ff7a18,#ff3d77);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{
+max-width:650px;
+opacity:0.8;
+margin-top:15px;
+margin-bottom:30px;
+}
+
+/* BUTTONS */
+.btn-premium{
+padding:12px 28px;
+border-radius:30px;
+font-weight:600;
+border:none;
+margin:10px;
+transition:0.3s;
+}
+
+.btn-login{
+background:rgba(255,255,255,0.1);
+color:white;
+backdrop-filter:blur(10px);
+}
+
+.btn-register{
+background:linear-gradient(135deg,#ff7a18,#ff3d77);
+color:white;
+}
+
+.btn-premium:hover{
+transform:scale(1.05);
+}
+
+/* GLASS CARD */
+.glass{
+background: rgba(255,255,255,0.08);
+backdrop-filter: blur(12px);
+border-radius:20px;
+padding:30px;
+border:1px solid rgba(255,255,255,0.1);
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+transition:0.3s;
+}
+
+.glass:hover{
+transform:translateY(-8px) scale(1.02);
+}
+
+/* FEATURES */
+.features{
+padding:80px 40px;
+text-align:center;
+}
+
+.features h2{
+margin-bottom:40px;
+font-weight:600;
+}
+
+.feature-icon{
+font-size:30px;
+margin-bottom:10px;
+}
+
+/* FOOTER */
+.footer{
+text-align:center;
+padding:20px;
+opacity:0.7;
+font-size:14px;
+}
+
+/* ANIMATION */
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(40px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<!-- NAVBAR -->
+<div class="navbar">
+
+<div class="logo">✨ AI Outfit</div>
+
+<div class="nav-links">
+<a href="/admin-login/"style="position:absolute; right:200px; top:25px;">
+    Admin Login
+</a>
+<a href="/login/">Login</a>
+<a href="/register/">Register</a>
+</div>
+
+</div>
+
+<!-- HERO -->
+<div class="hero">
+
+<h1>AI Outfit Recommendation 👗</h1>
+
+<p>
+Experience smart fashion with AI. Upload your image, get your size,
+and discover outfits perfectly tailored to your style.
+</p>
+
+<div>
+ 
+<a href="/login/" class="btn btn-premium btn-login">Get Started</a>
+<a href="/register/" class="btn btn-premium btn-register">Create Account</a>
+</div>
+
+</div>
+
+<!-- FEATURES -->
+<div class="features">
+
+<h2>✨ Features</h2>
+
+<div class="row justify-content-center">
+
+<div class="col-md-3 m-3 glass">
+<div class="feature-icon">📸</div>
+<h5>Image Analysis</h5>
+<p>Upload your image and let AI understand your body proportions</p>
+</div>
+
+<div class="col-md-3 m-3 glass">
+<div class="feature-icon">🤖</div>
+<h5>Smart AI</h5>
+<p>Personalized outfit suggestions using ML + computer vision</p>
+</div>
+
+<div class="col-md-3 m-3 glass">
+<div class="feature-icon">🔍</div>
+<h5>Similarity Search</h5>
+<p>Find visually similar outfits instantly with AI</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+© 2026 AI Outfit Recommendation System
+</div>
+
+<!-- PARTICLES -->
+<script>
+tsParticles.load("particles", {
+particles:{
+number:{value:50},
+size:{value:3},
+move:{speed:1.5},
+line_linked:{enable:true},
+},
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

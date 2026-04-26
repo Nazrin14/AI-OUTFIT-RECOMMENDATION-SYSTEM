@@ -1,0 +1,22 @@
+{% extends 'admin_base.html' %}
+
+{% block title %}Analytics{% endblock %}
+
+{% block content %}
+
+<h2>Analytics</h2>
+
+<div class="card">
+    <p>Total Users: {{ users }}</p>
+    <p>Total Dresses: {{ dresses }}</p>
+</div>
+
+<div class="card">
+    <h3>Popular Dresses</h3>
+
+    {% for item in popular %}
+        <p>Dress {{ item.dress }} - {{ item.count }}</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

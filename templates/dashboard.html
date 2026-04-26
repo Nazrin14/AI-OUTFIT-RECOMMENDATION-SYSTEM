@@ -1,0 +1,595 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>AI Outfit Recommendation</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+font-family:'Poppins', sans-serif;
+background: linear-gradient(135deg,#0f172a,#1e293b,#4c1d95);
+color:white;
+}
+
+/* HEADER */
+.header{
+text-align:center;
+padding:20px;
+font-size:28px;
+font-weight:600;
+animation: fadeIn 1s ease;
+}
+
+/* GLASS BOX */
+.container-box{
+background: rgba(255,255,255,0.05);
+backdrop-filter: blur(15px);
+border-radius:20px;
+padding:25px;
+margin-bottom:25px;
+border:1px solid rgba(255,255,255,0.08);
+box-shadow:0 10px 40px rgba(0,0,0,0.4);
+animation: fadeUp 0.6s ease;
+position: relative;
+z-index: 1;
+}
+/* 🔥 FORCE PARENT TO ALLOW OVERFLOW */
+.container-box {
+    overflow: visible !important;
+}
+
+/* also for safety */
+.row, .col-md-3, .col-md-2 {
+    overflow: visible !important;
+}
+
+/* 🔥 STRONG LAYER CONTROL */
+.custom-dropdown {
+    position: relative;
+    z-index: 9999;
+}
+
+.dropdown-options{
+    display:none;
+    position:fixed;
+    background:#1e293b;
+    border-radius:10px;
+    z-index:999999;
+    box-shadow:0 10px 30px rgba(0,0,0,0.5);
+}
+/* BUTTON */
+.btn-premium{
+background: linear-gradient(135deg,#ff7a18,#ff3d77);
+border:none;
+color:white;
+border-radius:25px;
+padding:10px 20px;
+font-weight:600;
+transition: all 0.3s ease;
+}
+
+.btn-premium:hover{
+transform: scale(1.07);
+box-shadow: 0 0 15px rgba(255,122,24,0.6);
+}
+
+/* INPUT */
+input{
+background: rgba(255,255,255,0.08) !important;
+border:none !important;
+color:white !important;
+border-radius:10px !important;
+transition:0.3s;
+}
+
+input:focus{
+outline:none;
+box-shadow:0 0 10px rgba(255,122,24,0.5);
+}
+
+
+/* CARD */
+.card-custom{
+background: rgba(255,255,255,0.06);
+border-radius:15px;
+padding:10px;
+transition: all 0.3s ease;
+border:1px solid rgba(255,255,255,0.08);
+}
+
+.card-custom:hover{
+transform: translateY(-10px) scale(1.05);
+box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+}
+
+/* IMAGE HOVER ZOOM */
+.card-custom img{
+transition:0.3s;
+}
+
+.card-custom:hover img{
+transform: scale(1.08);
+}
+
+/* PREVIEW */
+.preview-img{
+max-height:200px;
+margin-top:10px;
+display:none;
+border-radius:10px;
+animation: fadeIn 0.5s ease;
+}
+
+/* NAV BUTTON */
+.nav-btn{
+background: rgba(255,255,255,0.1);
+border:none;
+color:white;
+border-radius:10px;
+padding:6px 12px;
+transition:0.3s;
+}
+
+.nav-btn:hover{
+background: rgba(255,255,255,0.2);
+}
+
+/* PREMIUM SELECT */
+select {
+    background: rgba(255,255,255,0.08) !important;
+    color: white !important;
+    border-radius:10px !important;
+    border:none !important;
+    padding:10px;
+}
+
+/* FIX OPTIONS VISIBILITY */
+select option {
+    background: #1e293b;
+    color: white;
+}
+
+/* FOCUS EFFECT */
+select:focus {
+    outline:none;
+    box-shadow:0 0 8px rgba(255,122,24,0.6);
+}
+/* MODAL */
+#previewModal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.9);
+z-index:999;
+animation: fadeIn 0.3s ease;
+}
+
+#previewImg{
+max-width:80%;
+max-height:80%;
+margin:auto;
+display:block;
+margin-top:5%;
+border-radius:10px;
+animation: zoomIn 0.3s ease;
+}
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 999;
+    padding-top: 80px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(10px);
+}
+
+.modal-content {
+    margin: auto;
+    display: block;
+    max-width: 60%;
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(255,255,255,0.2);
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+}
+/* ================= ANIMATIONS ================= */
+
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+@keyframes fadeUp{
+from{
+opacity:0;
+transform: translateY(20px);
+}
+to{
+opacity:1;
+transform: translateY(0);
+}
+}
+
+@keyframes zoomIn{
+from{
+transform: scale(0.8);
+opacity:0;
+}
+to{
+transform: scale(1);
+opacity:1;
+}
+}
+
+@keyframes fadeDropdown{
+from{
+opacity:0;
+transform: translateY(-5px);
+}
+to{
+opacity:1;
+transform: translateY(0);
+}
+}
+
+.style-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    transition: 0.3s;
+}
+.style-img:hover {
+    transform: scale(1.05);
+}
+
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container mt-4">
+
+<div class="header">👗 AI Outfit Recommendation</div>
+
+<div class="d-flex justify-content-between mb-3">
+<a href="/" class="nav-btn">🏠 Home</a>
+<a href="/similar/" class="btn-premium">🔍 Find Similar</a>
+<a href="/logout/" class="btn btn-danger">Logout</a>
+</div>
+
+<!-- ================= UPLOAD ================= -->
+
+<div class="container-box text-center">
+
+<h5>📸 Upload Your Image</h5>
+
+<form method="POST" enctype="multipart/form-data">
+{% csrf_token %}
+
+<input type="file" name="person_image" class="form-control" onchange="previewUser(event)" required>
+
+<img id="userPreview" class="preview-img">
+
+{% if user_image %}
+<img src="{{ user_image }}" class="preview-img" style="display:block;">
+{% endif %}
+
+<div class="mt-3">
+<button name="find_size" class="btn-premium">Find My Size</button>
+</div>
+
+</form>
+
+</div>
+
+<!-- ================= SIZE ================= -->
+
+{% if predicted_size %}
+
+<div class="container-box text-center">
+
+<h4>🎯 Your Size: {{ predicted_size }}</h4>
+<p>Confidence: {{ confidence }}%</p>
+
+<form method="POST">
+{% csrf_token %}
+
+<div class="row justify-content-center">
+
+<div class="col-md-3">
+
+<select name="gender" class="form-control" required>
+<option value="">Select Gender</option>
+<option value="male">Male</option>
+<option value="female">Female</option>
+</select>
+
+</div>
+
+<div class="col-md-3">
+
+<select name="occasion" class="form-control" required>
+<option value="">Select Occasion</option>
+<option value="casual">Casual</option>
+<option value="traditional">Traditional</option>
+<option value="party">Party</option>
+</select>
+
+</div>
+
+<div class="col-md-2">
+<button name="apply_filter" class="btn-premium w-100">Show</button>
+</div>
+
+</div>
+
+</form>
+
+</div>
+
+{% endif %}
+
+<!-- ================= RECOMMEND ================= -->
+
+{% if recommendations %}
+
+<div class="container-box">
+
+<h4>🔥 AI Recommended Outfits</h4>
+
+<div class="row">
+
+{% for item in recommendations %}
+
+<div class="col-md-3 mb-4">
+<div class="card-custom text-center">
+
+<img src="{{ item.dress.image.url }}"
+     style="height:200px;object-fit:contain;cursor:pointer;"
+     onclick="showDress('{{ item.dress.image.url }}')">
+
+<p style="font-size:13px;">💡 {{ item.reason }}</p>
+
+</div>
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+{% endif %}
+{% if outfit %}
+
+<div class="container-box">
+
+<h4>✨ Complete AI Styling</h4>
+<p>🎨 Recommended Colors: {{ outfit.color }}</p>
+
+<div class="row">
+
+<!-- MAKEUP -->
+{% if makeup_images %}
+<div class="container-box mt-4">
+    <h4>💄 Makeup Suggestions</h4>
+    <div class="row">
+        {% for img in makeup_images %}
+        <div class="col-md-3">
+            <img src="{{ img }}" class="style-img">
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+<!-- HAIR -->
+{% if hairstyle_images %}
+<div class="container-box mt-4">
+    <h4>💇 Hairstyle Suggestions</h4>
+    <div class="row">
+        {% for img in hairstyle_images %}
+        <div class="col-md-3">
+            <img src="{{ img }}" class="style-img">
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+<!-- FOOTWEAR -->
+{% if footwear_images %}
+<div class="container-box mt-4">
+    <h4>👠 Footwear</h4>
+    <div class="row">
+        {% for img in footwear_images %}
+        <div class="col-md-3">
+            <img src="{{ img }}" class="style-img">
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+<!-- ACCESSORIES -->
+{% if accessory_images %}
+<div class="container-box mt-4">
+    <h4>💍 Accessories</h4>
+    <div class="row">
+        {% for img in accessory_images %}
+        <div class="col-md-3">
+            <img src="{{ img }}" class="style-img">
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+</div>
+
+{% endif %}
+
+{% comment %} <!-- ================= SIMILAR ================= -->
+
+<div class="container-box text-center">
+
+<h5>🔍 Find Similar Dresses</h5>
+
+<form method="POST" enctype="multipart/form-data">
+{% csrf_token %}
+
+<input type="file" name="dress_image" class="form-control" onchange="previewDress(event)" required>
+
+<img id="dressPreview" class="preview-img">
+
+<div class="mt-3">
+<button name="find_similar" class="btn-premium">Find Similar</button>
+</div>
+
+</form>
+
+</div>
+
+{% if similar_dresses %}
+
+<div class="container-box">
+
+<h4>✨ Similar Dresses</h4>
+
+<div class="row">
+
+{% for dress, score in similar_dresses %}
+
+<div class="col-md-3 mb-4">
+<div class="card-custom text-center">
+
+<img src="{{ dress.image.url }}"
+     style="height:200px;object-fit:contain;cursor:pointer;"
+     onclick="showDress('{{ dress.image.url }}')">
+
+<p>🔥Match {{ score|floatformat:2 }}</p>
+
+</div>
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+{% endif %} {% endcomment %}
+
+</div>
+
+<!-- MODAL -->
+<div id="previewModal">
+<img id="previewImg">
+</div>
+
+<script>
+
+function showDress(url){
+document.getElementById("previewImg").src=url;
+document.getElementById("previewModal").style.display="block";
+}
+
+document.getElementById("previewModal").onclick=function(){
+this.style.display="none";
+}
+
+function previewUser(e){
+let img=document.getElementById("userPreview");
+img.src=URL.createObjectURL(e.target.files[0]);
+img.style.display="block";
+}
+
+function previewDress(e){
+let img=document.getElementById("dressPreview");
+img.src=URL.createObjectURL(e.target.files[0]);
+img.style.display="block";
+}
+
+/* DROPDOWN */
+function toggleDropdown(id, element){
+
+    let dropdown = document.getElementById(id);
+
+    // toggle close
+    if(dropdown.style.display === "block"){
+        dropdown.style.display = "none";
+        return;
+    }
+
+    // get position of clicked element
+    let rect = element.getBoundingClientRect();
+
+    // show dropdown
+    dropdown.style.display = "block";
+
+    // position it properly
+    dropdown.style.position = "fixed";
+    dropdown.style.top = rect.bottom + "px";
+    dropdown.style.left = rect.left + "px";
+    dropdown.style.width = rect.width + "px";
+}
+
+/* SELECT OPTION */
+function selectOption(el, name, value){
+
+    document.getElementById(name).value = value;
+
+    // show selected text
+    el.closest('.custom-dropdown')
+      .querySelector('.dropdown-selected')
+      .innerText = el.innerText + " ▼";
+
+    // close dropdown
+    el.parentElement.style.display = "none";
+}
+
+/* CLOSE WHEN CLICK OUTSIDE */
+document.addEventListener("click", function(e){
+
+    if(!e.target.closest(".custom-dropdown")){
+        document.querySelectorAll(".dropdown-options")
+        .forEach(d => d.style.display = "none");
+    }
+
+});
+function showImage(src){
+    document.getElementById("imageModal").style.display = "block";
+    document.getElementById("modalImg").src = src;
+}
+
+function closeModal(){
+    document.getElementById("imageModal").style.display = "none";
+}
+</script>
+<!-- 🔍 IMAGE PREVIEW MODAL -->
+<div id="imageModal" class="modal">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <img class="modal-content" id="modalImg">
+</div>
+</body>
+</html>

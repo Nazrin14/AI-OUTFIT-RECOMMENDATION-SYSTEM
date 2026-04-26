@@ -1,0 +1,24 @@
+{% extends 'admin_base.html' %}
+
+{% block title %}Dresses{% endblock %}
+
+{% block content %}
+
+<h2>Manage Dresses</h2>
+
+<a class="btn btn-add" href="/add-dress/">+ Add Dress</a>
+
+{% for d in dresses %}
+<div class="card">
+
+    <b>{{ d.name }}</b> - {{ d.category }}
+
+    <div style="margin-top:10px;">
+        <a class="btn btn-edit" href="/edit-dress/{{ d.id }}/">Edit</a>
+        <a class="btn btn-delete" href="/delete-dress/{{ d.id }}/">Delete</a>
+    </div>
+
+</div>
+{% endfor %}
+
+{% endblock %}
